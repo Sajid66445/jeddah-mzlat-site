@@ -83,6 +83,36 @@ def scene(kind):
                 '<path d="M80 110 L200 60 L320 110Z" fill="#c8362d"/>'
                 '<rect x="180" y="160" width="40" height="78" fill="#2b3a47"/>'
                 '<g stroke="#f2a31b" stroke-width="5"><line x1="340" y1="238" x2="340" y2="90"/><line x1="400" y1="238" x2="400" y2="90"/><line x1="340" y1="130" x2="400" y2="130"/><line x1="340" y1="180" x2="400" y2="180"/><line x1="340" y1="90" x2="400" y2="90"/></g>')
+    elif kind == "tent":
+        label = "رسم توضيحي لبيت شعر وجلسة خارجية"
+        body = (ground.format(c="#c9b88f") +
+                '<path d="M60 238 L240 70 L420 238Z" fill="#7a5a3a"/><path d="M60 238 L240 70 L240 238Z" fill="#8b6844"/>'
+                '<path d="M200 238 L240 150 L280 238Z" fill="#2b1f14"/>'
+                '<g stroke="#2b3a47" stroke-width="5"><line x1="240" y1="70" x2="240" y2="52"/></g>'
+                '<rect x="90" y="214" width="70" height="14" rx="5" fill="#c8362d"/><rect x="320" y="214" width="70" height="14" rx="5" fill="#c8362d"/>')
+    elif kind == "garden":
+        label = "رسم توضيحي لحديقة منسقة"
+        body = (ground.format(c="#6aa84f") +
+                '<path d="M150 300 Q240 220 330 300Z" fill="#d9cfb8"/>'
+                '<g><rect x="70" y="150" width="12" height="90" fill="#6b4a2b"/><circle cx="76" cy="130" r="46" fill="#3f8f3a"/></g>'
+                '<g><rect x="394" y="170" width="10" height="70" fill="#6b4a2b"/><circle cx="399" cy="152" r="36" fill="#4aa043"/></g>'
+                '<g fill="#e5486b"><circle cx="150" cy="244" r="6"/><circle cx="172" cy="250" r="6"/><circle cx="318" cy="248" r="6"/><circle cx="340" cy="244" r="6"/></g>'
+                '<circle cx="420" cy="50" r="26" fill="#f7c948"/>')
+    elif kind == "roof":
+        label = "رسم توضيحي لسقف قرميد"
+        body = (ground.format(c="#a7a08c") +
+                '<rect x="90" y="140" width="300" height="98" fill="#f1e9d7" stroke="#2b3a47" stroke-width="5"/>'
+                '<path d="M60 142 L240 56 L420 142Z" fill="#b5502d"/>'
+                '<g stroke="#8f3d20" stroke-width="3">' + "".join(f'<line x1="{x}" y1="{y}" x2="{480-x}" y2="{y}"/>' for x, y in ((120, 122), (150, 104), (180, 88))) + '</g>'
+                '<rect x="210" y="170" width="60" height="68" fill="#2b3a47"/>')
+    elif kind == "exit":
+        label = "رسم توضيحي لسلم ومخرج طوارئ معدني"
+        body = (ground.format(c="#9aa2a8") +
+                '<rect x="80" y="60" width="200" height="180" fill="#e0e5e9" stroke="#2b3a47" stroke-width="5"/>'
+                '<g fill="#bfe3f2" stroke="#2b3a47" stroke-width="3"><rect x="100" y="84" width="50" height="40"/><rect x="190" y="84" width="50" height="40"/></g>'
+                '<g stroke="#f2a31b" stroke-width="6" fill="none"><path d="M300 238 L300 120 L420 238"/><path d="M300 120 L420 120"/></g>'
+                '<g stroke="#2b3a47" stroke-width="4">' + "".join(f'<line x1="{300+i*20}" y1="{238-i*20}" x2="{300+i*20}" y2="238"/>' for i in range(1, 6)) + '</g>'
+                '<rect x="228" y="150" width="36" height="88" fill="#1faa59"/>')
     else:
         label = "رسم توضيحي"
         body = ground.format(c="#9aa2a8")
@@ -235,8 +265,117 @@ SERVICES = [
               ("هل تنفذون الترميم الصغير؟", "نعم، ننفذ الأعمال الصغيرة والكبيرة."),
               ("هل أحتاج تصريحاً للملحق؟", "قد تختلف الاشتراطات حسب الحي والبلدية، ونوضح لك ما يلزم عند المعاينة.")],
          related=["hangars", "panels", "pergolas"]),
+    dict(slug="tents", art="tent", name="بيوت شعر وخيام",
+         title="بيوت شعر وخيام وجلسات خارجية في جدة | " + BRAND,
+         desc="تركيب بيوت شعر وخيام وجلسات خارجية للحدائق والمخيمات والمناسبات في جدة. معاينة مجانية وعرض سعر مكتوب.",
+         h1="بيوت شعر وخيام في جدة",
+         lead="بيوت شعر وخيام وجلسات خارجية للحدائق والمخيمات والمناسبات، بتصميم تراثي أو عصري حسب ذوقك.",
+         short="بيوت شعر وخيام للحدائق والمخيمات والمناسبات.",
+         intro=["بيت الشعر والخيمة يعطيان جلسة خارجية دافئة وظلاً مريحاً. نركّب بيوتاً بمقاسات مختلفة للمنازل والمخيمات والمناسبات.",
+                "أرسل مقاس المكان وعدد الأشخاص التقريبي، ونقترح عليك الشكل المناسب."],
+         table=("النوع", "مناسب لـ", "ميزته", [
+             ("بيت شعر", "الحدائق والمخيمات", "شكل تراثي وظل مريح"),
+             ("خيمة مناسبات", "الحفلات والتجمعات", "مساحة كبيرة وتركيب سريع"),
+             ("جلسة خارجية بقماش", "أسطح وحدائق المنازل", "ظل خفيف وتصميم عصري")]),
+         why=[("مقاسات حسب المكان", "نحدد الحجم حسب مساحتك وعدد الجالسين."),
+              ("خامات مناسبة للجو", "أقمشة وهياكل تتحمل الشمس والرياح."),
+              ("تركيب سريع", "نحدد موعداً واضحاً للتركيب."),
+              ("سعر مكتوب", "تعرف التكلفة قبل البدء.")],
+         faq=[("هل يمكن تركيب بيت شعر على السطح؟", "غالباً نعم بعد معاينة السطح وطريقة التثبيت."),
+              ("هل تنفذون خيام للمناسبات؟", "نعم، بمقاسات حسب الطلب."),
+              ("كم المدة؟", "تعتمد على الحجم، ونحددها في العرض.")],
+         related=["pergolas", "car-shades", "landscaping"]),
+    dict(slug="landscaping", art="garden", name="تنسيق حدائق",
+         title="تنسيق حدائق في جدة | ممرات وجلسات وعشب | " + BRAND,
+         desc="تنسيق وتجميل الحدائق في جدة: ممرات وجلسات خارجية وعشب وإضاءة. معاينة مجانية وعرض سعر مكتوب.",
+         h1="تنسيق حدائق في جدة",
+         lead="تنسيق وتجميل حديقة منزلك: ممرات وجلسات وعشب وظلال، بتصميم يناسب المساحة والميزانية.",
+         short="تنسيق الحدائق: ممرات وجلسات وعشب وظلال.",
+         intro=["الحديقة المرتبة ترفع قيمة البيت وتعطيك مكاناً مريحاً للجلوس. نقترح عليك تصميماً حسب المساحة، ونربطه مع المظلات والبرجولات عند الحاجة.",
+                "أرسل صورة الحديقة والمساحة التقريبية لنقترح عليك الفكرة المناسبة."],
+         table=("الخدمة", "مناسب لـ", "ميزته", [
+             ("ممرات وتبليط", "الحدائق والمداخل", "حركة مرتبة وشكل نظيف"),
+             ("عشب وتجميل", "الحدائق والأسطح", "مظهر أخضر وتكلفة حسب النوع"),
+             ("جلسات وظلال", "الجلسات الخارجية", "برجولة أو مظلة تناسب الحديقة")]),
+         why=[("فكرة حسب مساحتك", "نصمم حسب المساحة والاستخدام."),
+              ("ربط مع المظلات", "نضيف برجولة أو مظلة في نفس التصميم."),
+              ("تنفيذ مرتب", "نترك الموقع نظيفاً."),
+              ("سعر واضح", "مكتوب قبل التنفيذ.")],
+         faq=[("هل تنفذون الحدائق الصغيرة؟", "نعم، ننفذ المساحات الصغيرة والكبيرة."),
+              ("هل يمكن إضافة جلسة مظللة؟", "نعم، ببرجولة أو بيت شعر أو مظلة."),
+              ("كيف أعرف السعر؟", "أرسل صورة الحديقة والمساحة، ونرد بتقدير مبدئي.")],
+         related=["pergolas", "tents", "fences"]),
+    dict(slug="roof-tiles", art="roof", name="قرميد",
+         title="تركيب قرميد في جدة | أسقف القرميد للفلل والمظلات | " + BRAND,
+         desc="تركيب القرميد للأسقف المائلة والفلل والمظلات في جدة. معاينة مجانية وعرض سعر مكتوب.",
+         h1="تركيب قرميد في جدة",
+         lead="تركيب القرميد للأسقف المائلة والفلل والمظلات، بتشطيب مرتب وشكل جميل.",
+         short="تركيب القرميد للأسقف المائلة والفلل والمظلات.",
+         intro=["القرميد يعطي السقف شكلاً أنيقاً ومتانة جيدة. نركّب القرميد على الأسقف الجديدة أو نبدّل القديم.",
+                "نعاين السقف أولاً ونحدد النوع والكمية، ثم نعطيك سعراً مكتوباً."],
+         table=("النوع", "مناسب لـ", "ميزته", [
+             ("قرميد إسمنتي", "الفلل والأسقف المائلة", "شكل كلاسيكي ومتانة"),
+             ("ألواح بشكل قرميد", "المظلات والأسقف الخفيفة", "خفيفة وتركيب أسرع"),
+             ("صيانة واستبدال", "الأسقف القديمة", "تجديد دون هدم كامل")]),
+         why=[("معاينة السقف", "نقيس ونحدد الميلان والكمية."),
+              ("تركيب مرتب", "تثبيت محكم وتشطيب نظيف."),
+              ("خيارات ألوان", "تختار اللون المناسب لواجهة البيت."),
+              ("سعر مكتوب", "قبل البدء.")],
+         faq=[("هل يمكن استبدال القرميد القديم؟", "نعم بعد معاينة السقف."),
+              ("هل يناسب القرميد المظلات؟", "نعم، توجد ألواح خفيفة بشكل القرميد."),
+              ("كم المدة؟", "تعتمد على مساحة السقف.")],
+         related=["panels", "contracting", "pergolas"]),
+    dict(slug="emergency-exits", art="exit", name="مخارج طوارئ",
+         title="مخارج طوارئ وسلالم هروب معدنية في جدة | " + BRAND,
+         desc="تصميم وتركيب مخارج طوارئ وسلالم هروب معدنية للمباني والمستودعات في جدة. معاينة مجانية وعرض سعر مكتوب.",
+         h1="مخارج طوارئ وسلالم هروب في جدة",
+         lead="تصميم وتركيب مخارج طوارئ وسلالم هروب معدنية للمباني والمستودعات والورش.",
+         short="مخارج طوارئ وسلالم هروب معدنية للمباني والمستودعات.",
+         intro=["مخرج الطوارئ جزء مهم من سلامة المبنى. نصمم وننفذ سلالم ومخارج معدنية حسب موقعك واشتراطات الجهة المختصة التي تزوّدنا بها.",
+                "أرسل صورة المبنى والارتفاع التقريبي ونعاين الموقع قبل التنفيذ."],
+         table=("النوع", "مناسب لـ", "ميزته", [
+             ("سلم طوارئ خارجي", "المباني والمستودعات", "هيكل حديد متين"),
+             ("باب طوارئ", "المنشآت والورش", "فتح سريع للخروج"),
+             ("منصة ودرج معدني", "المواقع الصناعية", "تنفيذ حسب الارتفاع المطلوب")]),
+         why=[("حسب اشتراطات الجهة المختصة", "ننفذ وفق المخطط والاشتراطات التي تزوّدنا بها."),
+              ("حديد متين مدهون", "معالجة ضد الصدأ."),
+              ("تركيب بأيدي فنيين", "تثبيت قوي ومرتب."),
+              ("سعر مكتوب", "قبل البدء.")],
+         faq=[("هل تلتزمون باشتراطات الدفاع المدني؟", "ننفذ حسب المخطط والاشتراطات التي تزوّدوننا بها من الجهة المختصة."),
+              ("هل يمكن تنفيذ سلم على مبنى قائم؟", "غالباً نعم بعد المعاينة."),
+              ("كم المدة؟", "تعتمد على الارتفاع والتصميم.")],
+         related=["hangars", "contracting", "fences"]),
 ]
 SVC = {s["slug"]: s for s in SERVICES}
+
+ARTICLES = [
+    dict(slug="choose-car-shade", date="2026-12-17", related="car-shades",
+         title="كيف تختار مظلة سيارات مناسبة لمنزلك في جدة؟",
+         desc="دليل بسيط لاختيار مظلة السيارات: النوع، المقاس، الخامة، ونقاط يجب أن تسأل عنها قبل التركيب.",
+         body=[("قبل أن تبدأ", "حدد عدد السيارات والمساحة المتاحة وموقع المدخل. هذه المعلومات الثلاث تحدد النوع المناسب بسرعة."),
+               ("اختيار النوع", "مظلة PVC بالشد مناسبة لسيارة أو سيارتين وتركيبها سريع. مظلة الكابولي بعمود واحد مناسبة للمداخل الضيقة. المظلات الهرمية أو المدرجة مناسبة لعدد أكبر من السيارات."),
+               ("الخامة واللون", "اسأل عن مقاومة القماش للأشعة ولون يعكس الحرارة، وعن دهان الهيكل ضد الصدأ، فجو جدة رطب ومشمس."),
+               ("المقاس والارتفاع", "اترك ارتفاعاً مناسباً لدخول السيارة بسهولة، وتأكد من أن التغطية تتجاوز حدود السيارة قليلاً."),
+               ("أسئلة قبل الاتفاق", "اطلب سعراً مكتوباً يوضح المقاس والخامة وطريقة التثبيت والضمان والمدة، وصوراً لأعمال سابقة."),
+               ("الخلاصة", "المعاينة في الموقع هي أفضل طريقة لتحديد المقاس الصحيح والسعر الدقيق. تواصل معنا لمعاينة مجانية.")]),
+    dict(slug="sandwich-panel-vs-zinc", date="2026-12-17", related="panels",
+         title="الفرق بين الساندوتش بانل والشينكو: أيهما تختار؟",
+         desc="مقارنة سهلة بين الساندوتش بانل والشينكو من حيث العزل والتكلفة والاستخدام.",
+         body=[("ما هو الساندوتش بانل؟", "لوح مكوّن من طبقتين معدنيتين بينهما مادة عازلة، ولهذا يخفف انتقال الحرارة ويناسب الغرف والأسقف."),
+               ("ما هو الشينكو؟", "لوح معدني مفرد يستخدم للتغطية الاقتصادية للأسقف والسواتر والمخازن البسيطة."),
+               ("العزل", "الساندوتش بانل أفضل في العزل الحراري والصوتي، والشينكو لا يعزل بنفس الدرجة."),
+               ("التكلفة", "الشينكو عادة أقل تكلفة، والساندوتش بانل أعلى لكنه يوفر في التبريد على المدى الطويل."),
+               ("متى تختار كل واحد؟", "للغرف والملاحق والمستودعات المبرّدة اختر الساندوتش بانل. للمظلات والمخازن البسيطة قد يكفي الشينكو."),
+               ("الخلاصة", "أرسل لنا المقاس والاستخدام ونرشح لك النوع الأنسب.")]),
+    dict(slug="wpc-or-pvc-screens", date="2026-12-17", related="screens",
+         title="سواتر WPC أم PVC: كيف تختار الساتر المناسب؟",
+         desc="شرح مختصر للفرق بين سواتر WPC وPVC وسواتر الحديد، وما يناسب السور أو الحديقة أو السطح.",
+         body=[("سواتر WPC", "مادة تجمع بين مسحوق الخشب والبلاستيك، مظهرها قريب من الخشب وتتحمل الرطوبة جيداً."),
+               ("سواتر PVC", "خفيفة وسهلة التنظيف، مناسبة للأسطح والأسوار وبألوان متعددة."),
+               ("سواتر الحديد والألواح", "متانة عالية وحجب كامل للرؤية، وتحتاج دهاناً جيداً ضد الصدأ."),
+               ("كيف تختار؟", "فكر في الخصوصية المطلوبة، وفي التعرض للشمس والرطوبة، وفي الميزانية، ثم اختر الأنسب."),
+               ("الخلاصة", "أرسل صورة المكان والطول التقريبي ونقترح عليك النوع المناسب.")]),
+]
 
 PAGES_NAV = [("home", "الرئيسية", "/"), ("projects", "أعمالنا", "/projects/"), ("contact", "اتصل بنا", "/contact/")]
 
@@ -295,8 +434,10 @@ def header(current):
         cur = ' aria-current="page"' if slug == current else ""
         return f'<a href="{href}"{cur}>{esc(label)}</a>'
     svc = "".join(a(s["slug"], s["name"], f'/{s["slug"]}/') for s in SERVICES)
-    top = a("home", "الرئيسية", "/") + '<a href="/#services">خدماتنا</a>' + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/")
-    mobile = a("home", "الرئيسية", "/") + svc + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/")
+    search = '<div class="srch"><input type="search" placeholder="بحث في الموقع" aria-label="بحث في الموقع" data-search autocomplete="off"><ul class="sres" hidden></ul></div>'
+    dd = f'<div class="dd"><a href="/#services">خدماتنا ▾</a><div class="ddm">{svc}</div></div>'
+    top = a("home", "الرئيسية", "/") + dd + a("articles", "المقالات", "/articles/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/") + search
+    mobile = search + a("home", "الرئيسية", "/") + svc + a("articles", "المقالات", "/articles/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/")
     return f'''<header class="top">
  <div class="wrap bar">
   <a class="logo" href="/" aria-label="{esc(BRAND)} - الصفحة الرئيسية">
@@ -319,7 +460,7 @@ def footer():
    <p>العنوان والحي: <span style="color:#f2a31b">(يُضاف العنوان الحقيقي)</span></p>
    <p>الهاتف: <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_DISPLAY}</a><br>البريد: <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></p></div>
   <div><b style="color:#fff">خدماتنا</b><p>{svc}</p></div>
-  <div><b style="color:#fff">روابط</b><p><a href="/">الرئيسية</a><br><a href="/projects/">أعمالنا</a><br><a href="/contact/">اتصل بنا</a><br><a href="{wa_link()}" rel="noopener">واتساب</a><br><a href="{INSTAGRAM}" rel="noopener">انستغرام</a></p></div>
+  <div><b style="color:#fff">روابط</b><p><a href="/">الرئيسية</a><br><a href="/articles/">المقالات</a><br><a href="/projects/">أعمالنا</a><br><a href="/contact/">اتصل بنا</a><br><a href="{wa_link()}" rel="noopener">واتساب</a><br><a href="{INSTAGRAM}" rel="noopener">انستغرام</a></p></div>
  </div>
  <div class="wrap" style="margin-top:14px;font-size:.85rem;color:#8d99a3">© {YEAR} {esc(BRAND)}</div>
 </footer>
@@ -417,6 +558,7 @@ def build_home():
            ("كم مدة التنفيذ؟", "تختلف حسب المساحة والنوع، ونحدد لك موعداً واضحاً في عرض السعر."),
            ("ما مدة الضمان؟", "الضمان حسب نوع العمل، ويصل إلى ١٠ سنوات في بعض الأعمال، ويُكتب في العرض."),
            ("كيف أعرف السعر؟", "أرسل صورة للمكان والمقاس التقريبي عبر واتساب، ونرد عليك بتقدير مبدئي ثم نعاين ونثبّت السعر.")]
+    arts = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
     steps = [("تواصل معنا", "اتصل أو أرسل رسالة واتساب بالصور والمقاسات التقريبية."),
              ("معاينة مجانية", "نزور الموقع ونقيس ونقترح الحل المناسب."),
              ("عرض سعر واضح", "تحصل على سعر مكتوب قبل أي تنفيذ."),
@@ -432,9 +574,10 @@ def build_home():
   <div class="cards" style="margin-top:18px">{cards}</div></div></section>
  <section class="alt"><div class="wrap"><h2>نخدم جميع أحياء جدة</h2><p class="sub">نصلك أينما كنت في جدة. اطلب معاينة مجانية لحيّك.</p><ul class="chips" style="margin-top:14px">{chips}</ul></div></section>
  <section><div class="wrap"><h2>كيف نعمل</h2><ol class="steps" style="margin-top:14px">{st}</ol></div></section>
- <section class="alt"><div class="wrap"><h2>أعمالنا وآراء عملائنا</h2><div class="proof">هنا ستظهر صور أعمالكم الحقيقية مع الحي وتاريخ التنفيذ، وآراء عملائكم الحقيقية من خرائط قوقل. لن نضيف آراء غير حقيقية.</div><p style="margin-top:14px"><a class="more" href="/projects/">شاهد صفحة الأعمال ←</a></p></div></section>
- <section><div class="wrap"><h2>اطلب عرض سعر مجاني</h2><p class="sub">املأ البيانات وسيصلنا طلبك عبر واتساب مباشرة.</p><div style="margin-top:14px">{quote_form()}</div></div></section>
- {faq_block(faq, "أسئلة شائعة")}'''
+ <section class="alt"><div class="wrap"><h2>أحدث المقالات</h2><div class="cards c3" style="margin-top:14px">{arts}</div><p style="margin-top:14px"><a class="more" href="/articles/">كل المقالات ←</a></p></div></section>
+ <section><div class="wrap"><h2>أعمالنا وآراء عملائنا</h2><div class="proof">هنا ستظهر صور أعمالكم الحقيقية مع الحي وتاريخ التنفيذ، وآراء عملائكم الحقيقية من خرائط قوقل. لن نضيف آراء غير حقيقية.</div><p style="margin-top:14px"><a class="more" href="/projects/">شاهد صفحة الأعمال ←</a></p></div></section>
+ <section class="alt"><div class="wrap"><h2>اطلب عرض سعر مجاني</h2><p class="sub">املأ البيانات وسيصلنا طلبك عبر واتساب مباشرة.</p><div style="margin-top:14px">{quote_form()}</div></div></section>
+ {faq_block(faq, "أسئلة شائعة").replace('class="alt faq"','class="faq"')}'''
     page = dict(slug="home", path="/", title=BRAND + " | مظلات سيارات وسواتر وهناجر في جدة",
                 desc="تركيب مظلات سيارات وسواتر منزلية وهناجر وبرجولات في جدة. معاينة مجانية وعرض سعر عبر واتساب.",
                 ld=[org_ld(), faq_ld(faq)])
@@ -472,6 +615,29 @@ def build_contact():
     return page, wrap_page(page, body)
 
 
+def build_articles_index():
+    cards = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><p style="font-size:.85rem;color:#7a858f">{a_["date"]}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
+    body = f'''{hero(crumbs_html("المقالات"), "مقالات ونصائح", "نصائح بسيطة تساعدك في اختيار المظلات والسواتر والألواح المناسبة لك.", None, "السلام عليكم، أريد عرض سعر", ["نصائح عملية", "بدون تعقيد"])}
+ <section><div class="wrap"><h2>أحدث المقالات</h2><div class="cards c3" style="margin-top:14px">{cards}</div></div></section>'''
+    page = dict(slug="articles", path="/articles/", title="مقالات ونصائح عن المظلات والسواتر في جدة | " + BRAND,
+                desc="نصائح بسيطة لاختيار مظلات السيارات والسواتر والساندوتش بانل في جدة.", ld=[])
+    return page, wrap_page(page, body)
+
+
+def build_article(a_):
+    sv = SVC[a_["related"]]
+    parts = "".join(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>" for h, p in a_["body"])
+    body = f'''<div class="hero"><div class="wrap">{crumbs_html("المقالات")}<h1>{esc(a_["title"])}</h1><p class="lead">{esc(a_["desc"])}</p><p style="color:#c4d0db;margin:0">{a_["date"]}</p></div><div style="height:24px"></div></div>
+ <section><div class="wrap article">{parts}
+  <div class="price-note" style="margin-top:20px"><b>تحتاج {esc(sv["name"])}؟</b> <a class="more" href="/{sv["slug"]}/">شاهد الخدمة ←</a></div></div></section>
+ <section class="alt"><div class="wrap"><div class="cta-band"><h2>اطلب عرض سعر مجاني</h2><p style="margin:0">أرسل الصورة والمقاس عبر واتساب وسنرد عليك.</p>{cta_buttons("السلام عليكم، قرأت مقالتكم وأريد عرض سعر " + sv["name"])}</div></div></section>'''
+    page = dict(slug="articles", path=f'/articles/{a_["slug"]}/', title=a_["title"] + " | " + BRAND, desc=a_["desc"],
+                ld=[{"@context": "https://schema.org", "@type": "Article", "headline": a_["title"], "datePublished": a_["date"],
+                     "author": {"@type": "Organization", "name": BRAND}, "publisher": {"@type": "Organization", "name": BRAND},
+                     "mainEntityOfPage": DOMAIN + f'/articles/{a_["slug"]}/'}])
+    return page, wrap_page(page, body)
+
+
 SITE_JS = '''(function(){
  document.querySelectorAll('form.quote').forEach(function(f){
   f.addEventListener('submit',function(e){
@@ -483,6 +649,25 @@ SITE_JS = '''(function(){
  });
  var d=document.querySelector('details.mnav');
  if(d){d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.removeAttribute('open')})});}
+
+ var data=null;
+ function norm(t){return (t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
+ function load(cb){if(data)return cb();fetch('/assets/search.json').then(function(r){return r.json()}).then(function(j){data=j;cb()}).catch(function(){data=[];cb()})}
+ document.querySelectorAll('[data-search]').forEach(function(inp){
+  var list=inp.parentNode.querySelector('.sres');
+  inp.addEventListener('input',function(){
+   var q=norm(inp.value.trim());
+   if(!q){list.hidden=true;list.innerHTML='';return}
+   load(function(){
+    var res=data.filter(function(x){return norm(x.t+' '+x.d).indexOf(q)>-1}).slice(0,6);
+    list.innerHTML='';
+    if(!res.length){var li=document.createElement('li');li.textContent='لا توجد نتائج';list.appendChild(li)}
+    res.forEach(function(x){var li=document.createElement('li');var a=document.createElement('a');a.href=x.u;a.textContent=x.t;li.appendChild(a);list.appendChild(li)});
+    list.hidden=false;
+   });
+  });
+  document.addEventListener('click',function(e){if(!inp.parentNode.contains(e.target))list.hidden=true});
+ });
 })();
 '''
 
@@ -499,13 +684,17 @@ def write(path, content):
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
-    pages = [build_home()] + [build_service(s) for s in SERVICES] + [build_projects(), build_contact()]
-    assert len(pages) == 10, len(pages)
+    pages = ([build_home()] + [build_service(s) for s in SERVICES] + [build_articles_index()] +
+             [build_article(a_) for a_ in ARTICLES] + [build_projects(), build_contact()])
     urls = []
     for page, html in pages:
         out = os.path.join(root, "index.html") if page["path"] == "/" else os.path.join(root, page["path"].strip("/"), "index.html")
         write(out, html)
         urls.append(DOMAIN + page["path"])
+    idx = [{"t": s_["name"], "d": s_["short"], "u": f'/{s_["slug"]}/'} for s_ in SERVICES]
+    idx += [{"t": a_["title"], "d": a_["desc"], "u": f'/articles/{a_["slug"]}/'} for a_ in ARTICLES]
+    idx += [{"t": "أعمالنا", "d": "صور من أعمالنا", "u": "/projects/"}, {"t": "اتصل بنا", "d": "عرض سعر مجاني", "u": "/contact/"}]
+    write(os.path.join(root, "assets", "search.json"), json.dumps(idx, ensure_ascii=False))
     write(os.path.join(root, "assets", "site.js"), SITE_JS)
     write(os.path.join(root, "assets", "favicon.svg"), FAVICON)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
