@@ -1,8 +1,8 @@
 # jeddahmzlat.com (new site)
 
-Static Arabic (RTL) website, 10 pages, no build tools needed except Python 3.
+Static Arabic (RTL) website, 18 pages (home, 11 services, articles index + 3 articles, projects, contact) with dropdown menu and client-side search. No build tools needed except Python 3.
 
-Pages: home, car-shades, screens, hangars, pergolas, fences, panels, contracting, projects, contact.
+Service pages: car-shades, screens, hangars, pergolas, fences, panels, contracting, tents, landscaping, roof-tiles, emergency-exits. Articles are drafts for the client to review. Counters are not included until real numbers exist.
 
 ## Edit and rebuild
 1. Edit text, phone, services in `build.py` (top settings and the SERVICES data).
