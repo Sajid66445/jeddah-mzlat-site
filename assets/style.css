@@ -163,3 +163,6 @@ footer b{display:inline-block;color:var(--sun)!important;border-bottom:3px solid
 .stats b{display:block;font-size:2rem;line-height:1.2;color:var(--sun)}
 .stats span{font-size:.92rem}
 @media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+.logo-img{height:60px;width:auto;max-width:170px;object-fit:contain}
+@media(min-width:900px){.logo-img{height:62px;max-width:none}}

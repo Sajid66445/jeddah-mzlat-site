@@ -451,7 +451,7 @@ def head(page):
 <meta property="og:description" content="{esc(page["desc"])}">
 <meta property="og:url" content="{url}">
 <meta name="theme-color" content="#0f3d3e">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -472,8 +472,7 @@ def header(current):
     return f'''<header class="top">
  <div class="wrap bar">
   <a class="logo" href="/" aria-label="{esc(BRAND)} - الصفحة الرئيسية">
-   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f3d3e"/><path d="M6 20 L20 9 L34 20 Z" fill="#f5b800"/><rect x="9" y="20" width="22" height="3" fill="#17806d"/><rect x="10" y="23" width="2.5" height="10" fill="#fff"/><rect x="27.5" y="23" width="2.5" height="10" fill="#fff"/></svg>
-   <span>{esc(BRAND)}<small>تركيب وتوريد — جدة</small></span>
+   <img class="logo-img" src="/assets/logo.png" width="518" height="318" alt="{esc(BRAND)}">
   </a>
   <nav class="menu" aria-label="القائمة الرئيسية">{top}</nav>
   <a class="btn btn-call btn-sm" href="tel:{PHONE_TEL}">{icon("phone", 18)}<span>اتصل الآن</span></a>
@@ -553,7 +552,7 @@ def crumbs_html(label):
 # ------------------------------------------------------------------ page builders
 def org_ld():
     return {"@context": "https://schema.org", "@type": "LocalBusiness", "name": BRAND, "url": DOMAIN + "/",
-            "telephone": PHONE_TEL, "email": EMAIL, "sameAs": [INSTAGRAM],
+            "telephone": PHONE_TEL, "email": EMAIL, "sameAs": [INSTAGRAM], "logo": DOMAIN + "/assets/logo.png",
             "address": {"@type": "PostalAddress", "addressLocality": "جدة", "addressCountry": "SA"},
             "areaServed": {"@type": "City", "name": "جدة"}}
 
