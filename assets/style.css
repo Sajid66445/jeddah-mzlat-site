@@ -122,3 +122,11 @@ header.top{position:sticky}
 .cards.c3{grid-template-columns:1fr}
 @media(min-width:720px){.cards.c3{grid-template-columns:repeat(3,1fr)}footer .cols p{columns:1}}
 footer .cols div:nth-child(2) p{columns:2;column-gap:20px}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
+.article img.cover{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:18px}
+.article figure{margin:18px 0}
+.article figure img{width:100%;height:auto;border-radius:12px;display:block}
+.article figcaption{font-size:.88rem;color:#6a7681;margin-top:6px}
+.article ul{padding-inline-start:1.3em;margin:0 0 1em}
+.article h3{margin-top:1.2em}
+.article p,.article li{overflow-wrap:anywhere}

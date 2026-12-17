@@ -1,0 +1,17 @@
+{
+  "rewrites": [
+    { "source": "/sections", "destination": "/api/page?t=s" },
+    { "source": "/sections/", "destination": "/api/page?t=s" },
+    { "source": "/c/:slug", "destination": "/api/page?t=c&s=:slug" },
+    { "source": "/c/:slug/", "destination": "/api/page?t=c&s=:slug" },
+    { "source": "/p/:slug", "destination": "/api/page?t=p&s=:slug" },
+    { "source": "/p/:slug/", "destination": "/api/page?t=p&s=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/page?t=sm" },
+    { "source": "/search.json", "destination": "/api/page?t=sj" }
+  ],
+  "headers": [
+    { "source": "/admin/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+      { "key": "Cache-Control", "value": "no-store" } ] }
+  ]
+}

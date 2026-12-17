@@ -436,8 +436,8 @@ def header(current):
     svc = "".join(a(s["slug"], s["name"], f'/{s["slug"]}/') for s in SERVICES)
     search = '<div class="srch"><input type="search" placeholder="بحث في الموقع" aria-label="بحث في الموقع" data-search autocomplete="off"><ul class="sres" hidden></ul></div>'
     dd = f'<div class="dd"><a href="/#services">خدماتنا ▾</a><div class="ddm">{svc}</div></div>'
-    top = a("home", "الرئيسية", "/") + dd + a("articles", "المقالات", "/articles/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/") + search
-    mobile = search + a("home", "الرئيسية", "/") + svc + a("articles", "المقالات", "/articles/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/")
+    top = a("home", "الرئيسية", "/") + dd + a("articles", "المقالات", "/articles/") + a("sections", "الأقسام", "/sections/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/") + search
+    mobile = search + a("home", "الرئيسية", "/") + svc + a("articles", "المقالات", "/articles/") + a("sections", "الأقسام", "/sections/") + a("projects", "أعمالنا", "/projects/") + a("contact", "اتصل بنا", "/contact/")
     return f'''<header class="top">
  <div class="wrap bar">
   <a class="logo" href="/" aria-label="{esc(BRAND)} - الصفحة الرئيسية">
@@ -460,7 +460,7 @@ def footer():
    <p>العنوان والحي: <span style="color:#f2a31b">(يُضاف العنوان الحقيقي)</span></p>
    <p>الهاتف: <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_DISPLAY}</a><br>البريد: <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></p></div>
   <div><b style="color:#fff">خدماتنا</b><p>{svc}</p></div>
-  <div><b style="color:#fff">روابط</b><p><a href="/">الرئيسية</a><br><a href="/articles/">المقالات</a><br><a href="/projects/">أعمالنا</a><br><a href="/contact/">اتصل بنا</a><br><a href="{wa_link()}" rel="noopener">واتساب</a><br><a href="{INSTAGRAM}" rel="noopener">انستغرام</a></p></div>
+  <div><b style="color:#fff">روابط</b><p><a href="/">الرئيسية</a><br><a href="/articles/">المقالات</a><br><a href="/sections/">الأقسام</a><br><a href="/projects/">أعمالنا</a><br><a href="/contact/">اتصل بنا</a><br><a href="{wa_link()}" rel="noopener">واتساب</a><br><a href="{INSTAGRAM}" rel="noopener">انستغرام</a></p></div>
  </div>
  <div class="wrap" style="margin-top:14px;font-size:.85rem;color:#8d99a3">© {YEAR} {esc(BRAND)}</div>
 </footer>
@@ -652,7 +652,7 @@ SITE_JS = '''(function(){
 
  var data=null;
  function norm(t){return (t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
- function load(cb){if(data)return cb();fetch('/assets/search.json').then(function(r){return r.json()}).then(function(j){data=j;cb()}).catch(function(){data=[];cb()})}
+ function load(cb){if(data)return cb();fetch('/search.json').then(function(r){return r.json()}).then(function(j){data=j;cb()}).catch(function(){data=[];cb()})}
  document.querySelectorAll('[data-search]').forEach(function(inp){
   var list=inp.parentNode.querySelector('.sres');
   inp.addEventListener('input',function(){
@@ -694,12 +694,18 @@ def main():
     idx = [{"t": s_["name"], "d": s_["short"], "u": f'/{s_["slug"]}/'} for s_ in SERVICES]
     idx += [{"t": a_["title"], "d": a_["desc"], "u": f'/articles/{a_["slug"]}/'} for a_ in ARTICLES]
     idx += [{"t": "أعمالنا", "d": "صور من أعمالنا", "u": "/projects/"}, {"t": "اتصل بنا", "d": "عرض سعر مجاني", "u": "/contact/"}]
-    write(os.path.join(root, "assets", "search.json"), json.dumps(idx, ensure_ascii=False))
     write(os.path.join(root, "assets", "site.js"), SITE_JS)
     write(os.path.join(root, "assets", "favicon.svg"), FAVICON)
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
-    write(os.path.join(root, "sitemap.xml"), sm)
-    rb = "User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n"
+    # shared layout + static lists for the serverless pages (api/page.js)
+    ph = dict(slug="@@SLUG@@", path="@@PATH@@", title="@@TITLE@@", desc="@@DESC@@", ld=[])
+    head_html = head(ph).replace("</head>", "@@LD@@\n</head>")
+    banner = '<div class="note">نموذج أولي للعرض — الصور رسومات توضيحية وسيتم استبدالها بصور أعمالكم الحقيقية</div>' if PREVIEW_BANNER else ""
+    layout = {"domain": DOMAIN, "brand": BRAND, "wa": WA, "tel": PHONE_TEL, "noindex": NOINDEX,
+              "head": head_html, "pre": f'\n<body>\n{SPRITE}\n{banner}\n{header("sections")}\n<main>\n',
+              "post": f'\n</main>\n{footer()}\n</body>\n</html>\n',
+              "cta": cta_buttons("@@MSG@@"), "static_urls": urls, "search": idx}
+    write(os.path.join(root, "api", "_layout.json"), json.dumps(layout, ensure_ascii=False))
+    rb = "User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nDisallow: /admin/\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n"
     write(os.path.join(root, "robots.txt"), rb)
     print("built", len(pages), "pages; NOINDEX =", NOINDEX)
 
