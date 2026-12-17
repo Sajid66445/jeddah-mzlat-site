@@ -70,3 +70,9 @@ insert into public.categories (slug, name, description, sort) values
  ('pergolas','برجولات','برجولات الحدائق والجلسات الخارجية.',7),
  ('contracting','مقاولات','البناء والملاحق والترميم.',8)
 on conflict (slug) do nothing;
+
+-- table privileges (newer Supabase projects do not grant these automatically; RLS above still protects the data)
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.posts to anon, authenticated;
+grant insert, update, delete on public.categories, public.posts to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
