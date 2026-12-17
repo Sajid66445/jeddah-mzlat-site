@@ -488,7 +488,7 @@ def footer():
  <div class="wrap cols">
   <div><b style="color:#fff">{esc(BRAND)}</b>
    <p>مظلات وسواتر وهناجر وبرجولات ومقاولات في جدة، المملكة العربية السعودية.</p>
-   <p>العنوان والحي: <span style="color:#f2a31b">(يُضاف العنوان الحقيقي)</span></p>
+   <p>العنوان: جدة، المملكة العربية السعودية</p>
    <p>الهاتف: <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE_DISPLAY}</a><br>البريد: <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></p></div>
   <div><b style="color:#fff">خدماتنا</b><p>{svc}</p></div>
   <div><b style="color:#fff">روابط</b><p><a href="/">الرئيسية</a><br><a href="/articles/">المقالات</a><br><a href="/sections/">الأقسام</a><br><a href="/projects/">أعمالنا</a><br><a href="/contact/">اتصل بنا</a><br><a href="{wa_link()}" rel="noopener">واتساب</a><br><a href="{INSTAGRAM}" rel="noopener">انستغرام</a></p></div>
@@ -587,6 +587,7 @@ def build_home():
         for s in SERVICES)
     chips = "".join(f"<li>{esc(d)}</li>" for d in DISTRICTS)
     slides = "".join(f'<a href="/{s["slug"]}/"><div class="art">{scene(s["art"])}</div><b>{esc(s["name"])}</b></a>' for s in SERVICES)
+    stats = "".join(f"<div><b>{a}</b><span>{esc(b)}</span></div>" for a, b in [("١٥", "سنة خبرة"), ("١٠", "سنوات ضمان على الأعمال"), ("١٢", "خدمة تحت سقف واحد"), ("كل", "أحياء جدة")])
     feat = "".join(f"<div><i>✓</i><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in [
         ("ضمان حتى ١٠ سنوات", "على أعمال المظلات والسواتر والبرجولات والهناجر، ويُكتب في العرض."),
         ("معاينة مجانية", "نزور موقعك داخل جدة ونقيس ونقترح الحل."),
@@ -611,6 +612,7 @@ def build_home():
  <section class="slider"><div class="wrap"><h2>خدماتنا باختصار</h2><div class="slide-row">{slides}</div></div></section>
  <section id="services"><div class="wrap"><h2>خدماتنا</h2><p class="sub">كل ما تحتاجه من مظلات وسواتر وهياكل معدنية، بتنفيذ مرتب وخامات مناسبة لمناخ جدة.</p>
   <div class="cards" style="margin-top:18px">{cards}</div></div></section>
+ <section class="statband"><div class="wrap"><h2>مؤسسة جدة في أرقام</h2><div class="stats">{stats}</div></div></section>
  <section class="alt"><div class="wrap"><h2>لماذا تختارنا</h2><div class="feat">{feat}</div></div></section>
  <section><div class="wrap"><h2>نخدم جميع أحياء جدة</h2><p class="sub">نصلك أينما كنت في جدة. اطلب معاينة مجانية لحيّك.</p><ul class="chips" style="margin-top:14px">{chips}</ul></div></section>
  <section><div class="wrap"><h2>كيف نعمل</h2><ol class="steps" style="margin-top:14px">{st}</ol></div></section>
@@ -646,7 +648,7 @@ def build_contact():
    <p>البريد: <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a></p>
    <p>انستغرام: <a href="{INSTAGRAM}" rel="noopener" dir="ltr">@madlat_jeddah</a></p>
    <p>المدينة: جدة، المملكة العربية السعودية</p>
-   <p>العنوان / الحي: <span style="color:#b5710a">(يُضاف العنوان الحقيقي)</span></p>
+   <p>العنوان: جدة، المملكة العربية السعودية</p>
    <p>أوقات العمل: <span style="color:#b5710a">(تُضاف أوقات العمل)</span></p>
    <h3 style="margin-top:14px">الأحياء التي نخدمها</h3><ul class="chips">{chips}</ul></div>
  </div></section>'''

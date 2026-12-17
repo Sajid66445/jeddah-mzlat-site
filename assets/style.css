@@ -155,3 +155,11 @@ footer b{display:inline-block;color:var(--sun)!important;border-bottom:3px solid
 .dock a.rb.call{background:#1f6fb0}.dock a.rb.wa{background:#1faa59}.dock a.rb.ig{background:linear-gradient(45deg,#f9a03c,#e1306c 55%,#833ab4)}
 .dock a.rb.sn{background:#fffc00;color:#111}.dock a.rb.tt{background:#111}.dock a.rb.xx{background:#111}
 .dock a.rb svg{width:26px;height:26px}
+
+.statband{background:var(--sun);padding-block:30px}
+.statband h2{display:inline-block;background:#111;color:var(--sun);padding:6px 18px;border-radius:4px;transform:skewX(-8deg)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.stats div{background:#10282b;border:1px solid #2c4a4d;border-radius:12px;padding:16px 10px;text-align:center;color:#fff}
+.stats b{display:block;font-size:2rem;line-height:1.2;color:var(--sun)}
+.stats span{font-size:.92rem}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
