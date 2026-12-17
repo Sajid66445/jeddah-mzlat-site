@@ -1,9 +1,10 @@
 -- Jeddah Mzlat: run this ONCE in Supabase > SQL Editor
--- 1) Put the client's login email below (the same email you add in Authentication > Users)
+-- First create the client's user in Authentication > Users, then run this.
+-- The oldest user becomes the admin automatically.
 
 create table if not exists public.admins (email text primary key);
 alter table public.admins enable row level security;
-insert into public.admins(email) values ('PUT-CLIENT-EMAIL-HERE') on conflict do nothing;
+insert into public.admins(email) select email from auth.users order by created_at limit 1 on conflict do nothing;
 
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
