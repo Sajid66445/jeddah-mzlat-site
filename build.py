@@ -427,6 +427,7 @@ SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true
           '<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#f4ecd9"/></linearGradient>'
           '<symbol id="ico-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>'
           '<symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.100-1.300A10 10 0 1 0 12 2zm5.200 14c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .600l-.4.600-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.800 2.100 1.200 1.100 2.200 1.400 2.500 1.500.3.200.5.100.7-.1l.9-1.100c.2-.3.400-.2.700-.1l2 1c.3.100.5.200.6.300.1.200.1.800-.1 1.400z"/></symbol>'
+          '<symbol id="ico-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zm5.200-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200z"/></symbol>'
           '</defs></svg>')
 
 
@@ -449,7 +450,7 @@ def head(page):
 <meta property="og:title" content="{esc(page["title"])}">
 <meta property="og:description" content="{esc(page["desc"])}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#2b3a47">
+<meta name="theme-color" content="#0f3d3e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -471,7 +472,7 @@ def header(current):
     return f'''<header class="top">
  <div class="wrap bar">
   <a class="logo" href="/" aria-label="{esc(BRAND)} - الصفحة الرئيسية">
-   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2b3a47"/><path d="M6 20 L20 9 L34 20 Z" fill="#f2a31b"/><rect x="9" y="20" width="22" height="3" fill="#0e7ea6"/><rect x="10" y="23" width="2.5" height="10" fill="#fff"/><rect x="27.5" y="23" width="2.5" height="10" fill="#fff"/></svg>
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0f3d3e"/><path d="M6 20 L20 9 L34 20 Z" fill="#f5b800"/><rect x="9" y="20" width="22" height="3" fill="#17806d"/><rect x="10" y="23" width="2.5" height="10" fill="#fff"/><rect x="27.5" y="23" width="2.5" height="10" fill="#fff"/></svg>
    <span>{esc(BRAND)}<small>تركيب وتوريد — جدة</small></span>
   </a>
   <nav class="menu" aria-label="القائمة الرئيسية">{top}</nav>
@@ -495,8 +496,9 @@ def footer():
  <div class="wrap" style="margin-top:14px;font-size:.85rem;color:#8d99a3">© {YEAR} {esc(BRAND)}</div>
 </footer>
 <div class="dock">
- <a class="btn btn-call" href="tel:{PHONE_TEL}">{icon("phone")}<span>اتصل الآن</span></a>
- <a class="btn btn-wa" href="{wa_link()}" rel="noopener">{icon("wa")}<span>واتساب</span></a>
+ <a class="rb call" href="tel:{PHONE_TEL}" aria-label="اتصال">{icon("phone", 26)}</a>
+ <a class="rb wa" href="{wa_link()}" rel="noopener" aria-label="واتساب">{icon("wa", 26)}</a>
+ <a class="rb ig" href="{INSTAGRAM}" rel="noopener" aria-label="انستغرام">{icon("ig", 26)}</a>
 </div>
 <script src="/assets/site.js" defer></script>'''
 
@@ -584,11 +586,17 @@ def build_home():
         f'<a class="card" href="/{s["slug"]}/"><div class="art">{scene(s["art"])}</div><div class="body"><h3>{esc(s["name"])}</h3><p>{esc(s["short"])}</p><span class="more">التفاصيل ←</span></div></a>'
         for s in SERVICES)
     chips = "".join(f"<li>{esc(d)}</li>" for d in DISTRICTS)
+    slides = "".join(f'<a href="/{s["slug"]}/"><div class="art">{scene(s["art"])}</div><b>{esc(s["name"])}</b></a>' for s in SERVICES)
+    feat = "".join(f"<div><i>✓</i><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in [
+        ("ضمان حتى ١٠ سنوات", "على أعمال المظلات والسواتر والبرجولات والهناجر، ويُكتب في العرض."),
+        ("معاينة مجانية", "نزور موقعك داخل جدة ونقيس ونقترح الحل."),
+        ("سعر مكتوب", "تعرف التكلفة قبل بدء التنفيذ."),
+        ("كل أحياء جدة", "نصلك أينما كنت في جدة.")])
     faq = [("هل المعاينة مجانية؟", "نعم، المعاينة وعرض السعر مجانيان داخل جدة."),
            ("كم مدة التنفيذ؟", "تختلف حسب المساحة والنوع، ونحدد لك موعداً واضحاً في عرض السعر."),
            ("ما مدة الضمان؟", "الضمان حسب نوع العمل، ويصل إلى ١٠ سنوات في بعض الأعمال، ويُكتب في العرض."),
            ("كيف أعرف السعر؟", "أرسل صورة للمكان والمقاس التقريبي عبر واتساب، ونرد عليك بتقدير مبدئي ثم نعاين ونثبّت السعر.")]
-    arts = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
+    arts = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><span class="cat-chip">{esc(SVC[a_["related"]]["name"])}</span><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
     steps = [("تواصل معنا", "اتصل أو أرسل رسالة واتساب بالصور والمقاسات التقريبية."),
              ("معاينة مجانية", "نزور الموقع ونقيس ونقترح الحل المناسب."),
              ("عرض سعر واضح", "تحصل على سعر مكتوب قبل أي تنفيذ."),
@@ -600,9 +608,11 @@ def build_home():
     <ul class="badges"><li class="gold">ضمان حتى ١٠ سنوات</li><li>معاينة مجانية</li><li>تنفيذ في كل أحياء جدة</li></ul>
     {cta_buttons("السلام عليكم، أريد عرض سعر")}</div>
    <div class="hero-art">{scene("car")}</div></div><div style="height:28px"></div></div>
+ <section class="slider"><div class="wrap"><h2>خدماتنا باختصار</h2><div class="slide-row">{slides}</div></div></section>
  <section id="services"><div class="wrap"><h2>خدماتنا</h2><p class="sub">كل ما تحتاجه من مظلات وسواتر وهياكل معدنية، بتنفيذ مرتب وخامات مناسبة لمناخ جدة.</p>
   <div class="cards" style="margin-top:18px">{cards}</div></div></section>
- <section class="alt"><div class="wrap"><h2>نخدم جميع أحياء جدة</h2><p class="sub">نصلك أينما كنت في جدة. اطلب معاينة مجانية لحيّك.</p><ul class="chips" style="margin-top:14px">{chips}</ul></div></section>
+ <section class="alt"><div class="wrap"><h2>لماذا تختارنا</h2><div class="feat">{feat}</div></div></section>
+ <section><div class="wrap"><h2>نخدم جميع أحياء جدة</h2><p class="sub">نصلك أينما كنت في جدة. اطلب معاينة مجانية لحيّك.</p><ul class="chips" style="margin-top:14px">{chips}</ul></div></section>
  <section><div class="wrap"><h2>كيف نعمل</h2><ol class="steps" style="margin-top:14px">{st}</ol></div></section>
  <section class="alt"><div class="wrap"><h2>أحدث المقالات</h2><div class="cards c3" style="margin-top:14px">{arts}</div><p style="margin-top:14px"><a class="more" href="/articles/">كل المقالات ←</a></p></div></section>
  <section><div class="wrap"><h2>أعمالنا وآراء عملائنا</h2><div class="proof">هنا ستظهر صور أعمالكم الحقيقية مع الحي وتاريخ التنفيذ، وآراء عملائكم الحقيقية من خرائط قوقل. لن نضيف آراء غير حقيقية.</div><p style="margin-top:14px"><a class="more" href="/projects/">شاهد صفحة الأعمال ←</a></p></div></section>
@@ -646,7 +656,7 @@ def build_contact():
 
 
 def build_articles_index():
-    cards = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><p style="font-size:.85rem;color:#7a858f">{a_["date"]}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
+    cards = "".join(f'<a class="card" href="/articles/{a_["slug"]}/"><div class="body"><span class="cat-chip">{esc(SVC[a_["related"]]["name"])}</span><h3>{esc(a_["title"])}</h3><p>{esc(a_["desc"])}</p><p style="font-size:.85rem;color:#7a858f">{a_["date"]}</p><span class="more">اقرأ المقال ←</span></div></a>' for a_ in ARTICLES)
     body = f'''{hero(crumbs_html("المقالات"), "مقالات ونصائح", "نصائح بسيطة تساعدك في اختيار المظلات والسواتر والألواح المناسبة لك.", None, "السلام عليكم، أريد عرض سعر", ["نصائح عملية", "بدون تعقيد"])}
  <section><div class="wrap"><h2>أحدث المقالات</h2><div class="cards c3" style="margin-top:14px">{cards}</div></div></section>'''
     page = dict(slug="articles", path="/articles/", title="مقالات ونصائح عن المظلات والسواتر في جدة | " + BRAND,
@@ -701,7 +711,7 @@ SITE_JS = '''(function(){
 })();
 '''
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2b3a47"/><path d="M6 20 L20 9 L34 20 Z" fill="#f2a31b"/><rect x="9" y="20" width="22" height="3" fill="#0e7ea6"/><rect x="10" y="23" width="2.5" height="10" fill="#fff"/><rect x="27.5" y="23" width="2.5" height="10" fill="#fff"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#0f3d3e"/><path d="M6 20 L20 9 L34 20 Z" fill="#f5b800"/><rect x="9" y="20" width="22" height="3" fill="#17806d"/><rect x="10" y="23" width="2.5" height="10" fill="#fff"/><rect x="27.5" y="23" width="2.5" height="10" fill="#fff"/></svg>'
 
 
 def write(path, content):

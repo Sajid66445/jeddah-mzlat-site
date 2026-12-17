@@ -1,5 +1,5 @@
 
-:root{--ink:#1c2630;--steel:#2b3a47;--sky:#0e7ea6;--sky-d:#0a6285;--sun:#f2a31b;--sand:#f5f1ea;--line:#dcd6ca;--white:#fff;--wa:#1faa59;
+:root{--ink:#0d2a2d;--steel:#0f3d3e;--sky:#17806d;--sky-d:#106354;--sun:#f5b800;--sand:#f1f5f3;--line:#d3dedb;--white:#fff;--wa:#1faa59;
 --r:10px;--font:'Tajawal',Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,7 +26,7 @@ nav.menu a:hover{color:var(--sky)}
 .btn-wa{background:var(--wa);color:#fff}
 .btn-line{border-color:#fff;color:#fff}
 .btn-sm{padding:8px 14px;font-size:.92rem;white-space:nowrap;flex:none}
-.hero{background:linear-gradient(160deg,var(--steel),#16202a);color:#fff;padding-block:36px 0;overflow:hidden}
+.hero{background:linear-gradient(160deg,#17806d,#0b2b2e 70%);color:#fff;padding-block:36px 0;overflow:hidden}
 .hero .grid{display:grid;gap:24px;align-items:center}
 .hero p.lead{font-size:1.08rem;color:#e3e9ee}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
@@ -59,7 +59,7 @@ form.quote label{font-weight:500;font-size:.95rem;display:grid;gap:4px}
 form.quote input,form.quote select,form.quote textarea{font:inherit;padding:11px 12px;border-radius:8px;border:0;width:100%;color:var(--ink);background:#fff}
 form.quote textarea{min-height:84px;resize:vertical}
 .two{display:grid;gap:12px;grid-template-columns:1fr}
-footer{background:#121a21;color:#cdd5db;padding-block:30px}
+footer{background:#0b2b2e;color:#cfe0dc;padding-block:30px;border-bottom:10px solid transparent;border-image:repeating-linear-gradient(135deg,#f5b800 0 14px,#111 14px 28px) 10}
 footer a{color:#fff}
 footer .cols{display:grid;gap:16px}
 .dock{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--white);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left))}
@@ -130,3 +130,28 @@ footer .cols div:nth-child(2) p{columns:2;column-gap:20px}
 .article ul{padding-inline-start:1.3em;margin:0 0 1em}
 .article h3{margin-top:1.2em}
 .article p,.article li{overflow-wrap:anywhere}
+
+/* ---- teal + gold look ---- */
+footer b{display:inline-block;color:var(--sun)!important;border-bottom:3px solid var(--sun);padding-bottom:4px;margin-bottom:10px}
+.card{border-color:var(--line)}
+.card .art{position:relative}
+.chip{position:absolute;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.94);color:var(--steel);font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:99px}
+.cat-chip{display:inline-block;background:#e6f2ee;color:var(--sky-d);font-size:.8rem;font-weight:700;padding:1px 12px;border-radius:99px;margin-bottom:8px}
+.slider{background:linear-gradient(180deg,#0b2b2e,#17806d);padding-block:26px;color:#fff}
+.slider h2{color:#fff}
+.slide-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 6px;margin-top:6px;-webkit-overflow-scrolling:touch}
+.slide-row a{flex:0 0 min(240px,72%);scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;min-width:0}
+.slide-row .art{aspect-ratio:16/10;background:#e9eef2}
+.slide-row .art svg{width:100%;height:100%}
+.slide-row b{display:block;padding:10px 12px;font-size:1rem}
+.feat{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+.feat div{background:#fff;border:2px solid var(--sun);border-radius:14px;padding:16px 12px;text-align:center}
+.feat i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--steel);color:var(--sun);font-style:normal;font-weight:800;font-size:1.2rem}
+.feat b{display:block;margin-bottom:4px}
+.feat span{font-size:.92rem;color:#47535e}
+@media(min-width:900px){.feat{grid-template-columns:repeat(4,1fr)}}
+.dock{display:flex!important;justify-content:center;gap:10px!important;grid-template-columns:none}
+.dock a.rb{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.dock a.rb.call{background:#1f6fb0}.dock a.rb.wa{background:#1faa59}.dock a.rb.ig{background:linear-gradient(45deg,#f9a03c,#e1306c 55%,#833ab4)}
+.dock a.rb.sn{background:#fffc00;color:#111}.dock a.rb.tt{background:#111}.dock a.rb.xx{background:#111}
+.dock a.rb svg{width:26px;height:26px}
