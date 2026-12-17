@@ -628,13 +628,13 @@ def build_home():
     body = f'''<div class="hero"><div class="wrap grid">
    <div><h1>مظلات وسواتر وهناجر في جدة، تركيب سريع بضمان</h1>
     <p class="lead">نركّب مظلات السيارات والسواتر المنزلية والبرجولات والهناجر في جميع أحياء جدة. معاينة مجانية وعرض سعر واضح قبل البدء.</p>
-    <ul class="badges"><li class="gold">ضمان حتى ١٠ سنوات</li><li>معاينة مجانية</li><li>تنفيذ في كل أحياء جدة</li></ul>
+    <ul class="badges"><li class="gold">خبرة ١٥ سنة</li><li class="gold">ضمان حتى ١٠ سنوات</li><li>معاينة مجانية</li><li>كل أحياء جدة</li></ul>
     {cta_buttons("السلام عليكم، أريد عرض سعر")}</div>
    <div class="hero-art">{scene("car")}</div></div><div style="height:28px"></div></div>
+ <section class="statband"><div class="wrap"><h2>مؤسسة جدة في أرقام</h2><div class="stats">{stats}</div></div></section>
  <section class="slider"><div class="wrap"><h2>خدماتنا باختصار</h2><div class="slide-row">{slides}</div></div></section>
  <section id="services"><div class="wrap"><h2>خدماتنا</h2><p class="sub">كل ما تحتاجه من مظلات وسواتر وهياكل معدنية، بتنفيذ مرتب وخامات مناسبة لمناخ جدة.</p>
   <div class="cards" style="margin-top:18px">{cards}</div></div></section>
- <section class="statband"><div class="wrap"><h2>مؤسسة جدة في أرقام</h2><div class="stats">{stats}</div></div></section>
  <section class="alt"><div class="wrap"><h2>لماذا تختارنا</h2><div class="feat">{feat}</div></div></section>
  <section><div class="wrap"><h2>نخدم جميع أحياء جدة</h2><p class="sub">نصلك أينما كنت في جدة. اطلب معاينة مجانية لحيّك.</p><ul class="chips" style="margin-top:14px">{chips}</ul></div></section>
  <section><div class="wrap"><h2>كيف نعمل</h2><ol class="steps" style="margin-top:14px">{st}</ol></div></section>
