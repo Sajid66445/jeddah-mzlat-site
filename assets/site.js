@@ -12,7 +12,7 @@
 
  var data=null;
  function norm(t){return (t||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
- function load(cb){if(data)return cb();fetch('/assets/search.json').then(function(r){return r.json()}).then(function(j){data=j;cb()}).catch(function(){data=[];cb()})}
+ function load(cb){if(data)return cb();fetch('/search.json').then(function(r){return r.json()}).then(function(j){data=j;cb()}).catch(function(){data=[];cb()})}
  document.querySelectorAll('[data-search]').forEach(function(inp){
   var list=inp.parentNode.querySelector('.sres');
   inp.addEventListener('input',function(){
